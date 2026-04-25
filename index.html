@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="FitStart — A beginner-friendly 7-day bodyweight workout planner with daily routines, exercise timer, and progress tracking. No equipment needed.">
+    <title>FitStart — 7-Day Beginner Workout Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ============ HOME SCREEN ============ -->
+        <section id="screen-home" class="screen active">
+            <div class="home-bg-glow"></div>
+            <header class="home-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 2L20 10L28 12L22 18L24 26L16 22L8 26L10 18L4 12L12 10L16 2Z" fill="url(#starGrad)"/>
+                            <defs>
+                                <linearGradient id="starGrad" x1="4" y1="2" x2="28" y2="26">
+                                    <stop stop-color="#6C63FF"/>
+                                    <stop offset="1" stop-color="#FF6B9D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FitStart</span>
+                </div>
+                <button id="btn-progress-nav" class="icon-btn" aria-label="View Progress">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 20V10M12 20V4M6 20v-6"/>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="home-content">
+                <div class="home-hero">
+                    <div class="hero-badge">7-DAY PROGRAM</div>
+                    <h1>Your Fitness<br><span class="gradient-text">Journey Starts</span><br>Here</h1>
+                    <p class="hero-sub">Zero equipment. Zero experience needed.<br>Just 15 minutes a day to build a habit.</p>
+                </div>
+
+                <div class="home-stats" id="home-stats">
+                    <div class="stat-card">
+                        <div class="stat-ring" id="stat-ring-home">
+                            <svg viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="34" class="ring-bg"/>
+                                <circle cx="40" cy="40" r="34" class="ring-fill" id="ring-fill-home"/>
+                            </svg>
+                            <span class="stat-ring-text" id="stat-ring-text-home">0/7</span>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Days Completed</span>
+                            <span class="stat-value" id="stat-days-home">0 of 7 days</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon fire">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Current Streak</span>
+                            <span class="stat-value" id="stat-streak-home">0 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-start-workout" class="btn-primary btn-glow">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Start Workout
+                </button>
+
+                <button id="btn-view-plan" class="btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    View 7-Day Plan
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ DAY SELECT SCREEN ============ -->
+        <section id="screen-days" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" data-target="screen-home" aria-label="Go back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2>7-Day Plan</h2>
+                <div class="header-spacer"></div>
+            </header>
+            <div class="days-list" id="days-list">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ============ WORKOUT SCREEN ============ -->
+        <section id="screen-workout" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" data-target="screen-days" aria-label="Go back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2 id="workout-day-title">Day 1</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <div class="workout-meta" id="workout-meta">
+                <span class="workout-tag" id="workout-focus">Full Body</span>
+                <span class="workout-duration" id="workout-duration">~12 min</span>
+            </div>
+
+            <div class="exercise-list" id="exercise-list">
+                <!-- Generated by JS -->
+            </div>
+
+            <div class="workout-footer">
+                <button id="btn-begin-workout" class="btn-primary">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Begin Workout
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ ACTIVE EXERCISE SCREEN ============ -->
+        <section id="screen-exercise" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" id="btn-exit-exercise" aria-label="Exit workout">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <h2 id="exercise-progress-text">1 / 5</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <div class="exercise-active-area">
+                <div class="exercise-emoji" id="exercise-emoji">🏋️</div>
+                <h3 class="exercise-name" id="exercise-name">Push-ups</h3>
+                <p class="exercise-instruction" id="exercise-instruction">10 reps</p>
+
+                <div class="timer-container" id="timer-container">
+                    <svg class="timer-svg" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="88" class="timer-bg"/>
+                        <circle cx="100" cy="100" r="88" class="timer-fill" id="timer-fill"/>
+                    </svg>
+                    <div class="timer-display" id="timer-display">00:30</div>
+                </div>
+
+                <div class="reps-container" id="reps-container" style="display:none;">
+                    <div class="reps-display" id="reps-display">10</div>
+                    <span class="reps-label">reps</span>
+                </div>
+
+                <div class="exercise-controls">
+                    <button id="btn-timer-toggle" class="btn-circle btn-play" aria-label="Start timer">
+                        <svg id="icon-play" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <svg id="icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button id="btn-next-exercise" class="btn-primary btn-next">
+                    Next Exercise
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ DAY COMPLETE SCREEN ============ -->
+        <section id="screen-complete" class="screen">
+            <div class="complete-content">
+                <div class="confetti-area" id="confetti-area"></div>
+                <div class="complete-emoji">🎉</div>
+                <h2 class="complete-title">Day Complete!</h2>
+                <p class="complete-sub" id="complete-sub">You crushed Day 1! Keep the momentum going.</p>
+
+                <div class="complete-stats">
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="complete-exercises">5</span>
+                        <span class="complete-stat-label">Exercises</span>
+                    </div>
+                    <div class="complete-stat-divider"></div>
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="complete-time">12m</span>
+                        <span class="complete-stat-label">Duration</span>
+                    </div>
+                    <div class="complete-stat-divider"></div>
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="complete-streak">1</span>
+                        <span class="complete-stat-label">Day Streak</span>
+                    </div>
+                </div>
+
+                <button id="btn-complete-home" class="btn-primary btn-glow">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ PROGRESS SCREEN ============ -->
+        <section id="screen-progress" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" data-target="screen-home" aria-label="Go back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2>Your Progress</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <div class="progress-content">
+                <div class="progress-ring-large">
+                    <svg viewBox="0 0 160 160">
+                        <circle cx="80" cy="80" r="70" class="ring-bg"/>
+                        <circle cx="80" cy="80" r="70" class="ring-fill" id="ring-fill-progress"/>
+                    </svg>
+                    <div class="progress-ring-inner">
+                        <span class="progress-percent" id="progress-percent">0%</span>
+                        <span class="progress-label">Complete</span>
+                    </div>
+                </div>
+
+                <div class="progress-week" id="progress-week">
+                    <!-- Generated by JS -->
+                </div>
+
+                <div class="progress-details" id="progress-details">
+                    <!-- Generated by JS -->
+                </div>
+
+                <button id="btn-reset-progress" class="btn-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    Reset All Progress
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- REST OVERLAY -->
+    <div id="rest-overlay" class="rest-overlay hidden">
+        <div class="rest-content">
+            <span class="rest-label">Rest</span>
+            <div class="rest-timer" id="rest-timer">15</div>
+            <p class="rest-hint">Next up: <span id="rest-next-exercise">Squats</span></p>
+            <button id="btn-skip-rest" class="btn-secondary btn-sm">Skip Rest</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
